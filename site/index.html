@@ -1,5 +1,12 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Le Grand Arbre aux Histoires</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D7A55">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Histoires">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
@@ -3551,7 +3558,7 @@ let voiceGen=0;
 const AUD=new Audio(); AUD.preload='auto';
 const VOIX=[{id:'claude',nom:'Claude'}];
 let voix='claude';
-const PACKS={};
+const PACKS={}; window.PACKS=PACKS; // utilisé par « Hors ligne » en bas de page
 PACKS.claude={"cauchemar_fin_raccompagne":[1,0.6,30.334],"cauchemar_fin_ballon":[1,31.534,30.932],"legumes_debut":[1,63.066,29.29],"legumes_refuse":[1,92.956,25.713],"legumes_goute":[1,119.269,30.242],"legumes_dedans":[1,150.111,30.134],"legumes_fin_miel":[1,180.845,31.072],"legumes_fin_cuisine":[1,212.517,30.516],"legumes_fin_deux":[1,243.634,30.416],"legumes_fin_pain":[1,274.65,29.52],"legumes_fin_honnete":[1,304.77,30.674],"legumes_fin_jardin":[1,336.044,31.693],"ecrans_debut":[1,368.336,30.981],"ecrans_encore":[1,399.917,30.493],"ecrans_minuteur":[1,431.01,30.155],"ecrans_eteint":[1,461.765,27.056],"ecrans_fin_regles":[1,489.422,33.37],"ecrans_fin_inconnu":[1,523.392,36.238],"ecrans_fin_ferme":[1,560.23,32.409],"ecrans_fin_dehors":[1,593.239,29.852],"ecrans_fin_cabane":[1,623.691,31.524],"ecrans_fin_histoire":[1,655.815,30.099],"timidite_debut":[1,686.513,29.273],"timidite_cache":[1,716.386,30.515],"timidite_lou":[1,747.502,28.549],"timidite_hulotte":[1,776.651,30.997],"timidite_fin_ensemble":[1,808.248,32.476],"timidite_fin_maman":[1,841.324,35.583],"timidite_fin_rideau":[1,877.508,31.07],"timidite_fin_heroine":[1,909.177,33.921],"timidite_fin_regarder":[1,943.699,34.075],"erreur_debut":[1,978.374,29.746],"erreur_jeter":[1,1008.72,29.635],"erreur_papa":[1,1038.955,28.852],"erreur_enquete":[1,1068.407,33.718],"erreur_fin_recommence":[1,1102.725,34.02],"erreur_fin_transforme":[1,1137.346,35.678],"erreur_fin_offrir":[1,1173.623,31.755],"erreur_fin_note":[1,1205.978,29.284],"jalousie_debut":[1,1235.862,30.328],"jalousie_dispute":[1,1266.79,28.799],"jalousie_banc":[1,1296.189,28.666],"jalousie_jouer":[1,1325.455,29.729],"jalousie_fin_pardon":[1,1355.784,29.814],"jalousie_fin_peur":[1,1386.198,26.369],"jalousie_fin_hulotte":[1,1413.167,32.814],"jalousie_fin_mimi":[1,1446.581,28.16],"jalousie_fin_troisamis":[1,1475.341,28.565],"jalousie_fin_gouter":[1,1504.506,29.056],"patience_debut":[1,1534.162,28.132],"patience_deterre":[1,1562.895,30.423],"patience_arrose":[1,1593.918,29.306],"patience_hulotte":[1,1623.824,31.063],"patience_fin_calendrier":[1,1655.487,29.96],"patience_fin_dessin":[1,1686.047,34.399],"patience_fin_jardin":[1,1721.046,30.008],"patience_fin_chanson":[1,1751.654,29.493],"cabane_debut":[1,1781.747,30.298],"cabane_colere":[1,1812.645,28.778],"cabane_pourquoi":[1,1842.023,26.696],"cabane_bao":[1,1869.318,24.799],"cabane_fin_dire":[1,1894.717,34.588],"cabane_fin_hulotte":[1,1929.906,35.359],"cabane_fin_maman":[1,1965.864,33.49],"cabane_fin_ouverte":[1,1999.955,32.298],"cabane_fin_jeu":[1,2032.853,29.036],"partage_debut":[1,2062.489,27.949],"partage_non":[1,2091.038,29.927],"partage_prete":[1,2121.565,32.707],"partage_tour":[1,2154.873,30.698],"partage_fin_plustard":[1,2186.171,29.978],"partage_fin_autre":[1,2216.749,29.314],"partage_fin_montre":[1,2246.662,30.23],"partage_fin_dire":[1,2277.493,29.314],"partage_fin_nettoie":[1,2307.406,31.087],"partage_fin_rire":[1,2339.094,30.707],"partage_fin_file":[1,2370.401,31.909],"partage_fin_limite":[1,2402.91,29.946],"difference_debut":[1,2433.456,26.258],"difference_bonjour":[1,2460.314,30.266],"difference_question":[1,2491.18,31.652],"difference_hulotte":[1,2523.431,30.711],"difference_fin_course":[1,2554.743,33.334],"difference_fin_ballon":[1,2588.676,33.163],"difference_fin_fauteuil":[1,2622.439,32.261],"difference_fin_rampe":[1,2655.3,37.413],"difference_fin_dessin":[1,2693.313,30.616],"separation_debut":[1,2724.529,31.727],"separation_pleure":[1,2756.856,31.241],"separation_faute":[1,2788.697,31.841],"separation_chambre":[1,2821.138,30.545],"separation_fin_calendrier":[1,2852.284,33.373],"separation_fin_doudou":[1,2886.256,31.678],"separation_fin_hulotte":[1,2918.535,33.888],"separation_fin_calin":[1,2953.022,31.844],"separation_fin_lou":[1,2985.467,28.407],"separation_fin_dessin":[1,3014.473,32.502],"demenagement_debut":[1,3047.575,32.05],"demenagement_carton":[1,3080.225,31.37],"demenagement_aurevoir":[1,3112.195,30.162],"demenagement_questions":[1,3142.957,35.923],"demenagement_fin_peur":[1,3179.479,33.268],"demenagement_fin_photos":[1,3213.348,29.158],"demenagement_fin_souvenir":[1,3243.106,31.628],"demenagement_fin_lettres":[2,0.6,30.798],"demenagement_fin_fete":[2,31.998,33.283],"demenagement_fin_chambre":[2,65.881,31.778],"medecin_debut":[2,98.259,26.81],"medecin_questions":[2,125.669,33.705],"medecin_doudou":[2,159.974,31.533],"medecin_refuse":[2,192.107,29.013],"medecin_fin_stetho":[2,221.72,34.553],"medecin_fin_choix":[2,256.873,33.704],"medecin_fin_trois":[2,291.176,35.011],"medecin_fin_chanson":[2,326.788,29.968],"medecin_fin_bras":[2,357.356,30.369],"corps_debut":[2,388.325,29.67],"corps_non":[2,418.595,26.296],"corps_coucou":[2,445.492,27.052],"corps_maman":[2,473.143,26.988],"corps_hulotte":[2,500.732,34.422],"corps_fin_tape":[2,535.754,31.78],"corps_fin_biscuit":[2,568.134,31.384],"corps_fin_stop":[2,600.118,31.025],"corps_fin_papa":[2,631.742,32.95],"corps_fin_secrets":[2,665.292,34.279],"corps_fin_entrainement":[2,700.171,31.601],"corps_fin_main":[2,732.372,32.227],"perdu_debut":[2,765.2,31.026],"perdu_court":[2,796.826,30.842],"perdu_reste":[2,828.268,33.084],"perdu_marchande":[2,861.952,30.227],"perdu_fin_gilet":[2,892.778,34.616],"perdu_fin_prenom":[2,927.994,31.23],"perdu_fin_numero":[2,959.825,31.001],"perdu_fin_attend":[2,991.425,32.413],"noir_debut":[2,1024.439,25.723],"noir_doudou":[2,1050.762,24.517],"noir_maman":[2,1075.879,25.7],"noir_fenetre":[2,1102.179,27.537],"noir_chuchote":[2,1130.316,22.754],"noir_fin_veilleuse":[2,1153.67,33.452],"noir_fin_branche":[2,1187.722,30.767],"noir_fin_ballon":[2,1219.089,33.357],"noir_etoiles":[2,1253.046,25.972],"noir_fin_etoiles":[2,1279.618,32.963],"noir_fin_berceuse":[2,1313.181,29.343],"ecole_debut":[2,1343.124,25.394],"ecole_calin":[2,1369.118,27.989],"ecole_questions":[2,1397.708,27.238],"ecole_classe":[2,1425.545,26.302],"ecole_bao":[2,1452.447,19.81],"ecole_fin_pic":[2,1472.858,29.438],"ecole_fin_dessin":[2,1502.896,29.895],"ecole_fin_ensemble":[2,1533.391,28.639],"ecole_fin_poisson":[2,1562.63,31.304],"ecole_cartable":[2,1594.535,28.87],"ecole_fin_noisette":[2,1624.005,27.06],"ecole_fin_visite":[2,1651.665,28.883],"ecole_fin_livres":[2,1681.147,29.038],"ecole_fin_bisou":[2,1710.785,31.562],"colere_debut":[2,1742.947,28.13],"colere_crie":[2,1771.677,24.771],"colere_souffle":[2,1797.048,23.539],"colere_hulotte":[2,1821.187,27.131],"colere_fin_pardon":[2,1848.917,34.178],"colere_fin_mots":[2,1883.695,31.538],"colere_fin_revanche":[2,1915.833,31.768],"colere_fin_bravo":[2,1948.201,30.367],"colere_fin_dessin":[2,1979.169,33.444],"moqueries_debut":[2,2013.213,32.172],"moqueries_cache":[2,2045.985,28.267],"moqueries_arrete":[2,2074.851,27.467],"moqueries_amis":[2,2102.919,28.022],"moqueries_secret":[2,2131.54,27.949],"moqueries_fin_maitresse":[2,2160.09,39.803],"moqueries_fin_maman":[2,2200.493,36.019],"moqueries_fin_hulotte":[2,2237.111,37.044],"deuil_debut":[2,2274.756,32.742],"deuil_pleure":[2,2308.098,28.688],"deuil_pourquoi":[2,2337.386,31.127],"deuil_pull":[2,2369.113,27.874],"deuil_amis":[2,2397.588,27.157],"deuil_hulotte":[2,2425.345,31.579],"deuil_fin_boite":[2,2457.524,30.648],"deuil_fin_souvenirs":[2,2488.772,34.601],"deuil_fin_ensemble":[2,2523.972,28.847],"deuil_fin_peche":[2,2553.42,29.901],"deuil_fin_fleurs":[2,2583.921,32.299],"deuil_fin_pullamis":[2,2616.819,28.492],"deuil_fin_questions":[2,2645.911,33.309],"bebe_debut":[2,2679.82,34.704],"bebe_crie":[2,2715.124,23.68],"bebe_boude":[2,2739.404,24.466],"bebe_aide":[2,2764.47,23.925],"bebe_fin_coeur":[2,2788.995,35.955],"bebe_fin_photos":[2,2825.55,32.347],"bebe_fin_chanson":[2,2858.497,28.933],"bebe_fin_tour":[2,2888.03,29.633],"bebe_fin_bain":[2,2918.264,30.922],"cauchemar_debut":[2,2949.785,28.026],"cauchemar_parents":[2,2978.411,29.854],"cauchemar_lumi":[2,3008.865,27.022],"cauchemar_doudou":[2,3036.487,31.005],"cauchemar_fin_raconte":[2,3068.092,34.903],"cauchemar_fin_nouvellefin":[2,3103.594,32.331]};
 // Chaque voix : quelques gros fichiers, on lit le bon morceau.
 function audioSrc(k){ const p=PACKS[voix]; if(p&&p[k]){ const e=p[k]; return {src:'audio/'+voix+'-'+e[0]+'.mp3',start:e[1],dur:e[2]}; }
@@ -3803,6 +3810,48 @@ function renderStep(s){
 document.getElementById('homeBtn').onclick=renderHome;
 document.getElementById('parentsBtn').onclick=()=>{ if(!document.getElementById('parents')) renderHome(); const p=document.getElementById('parents'); p.open=true; p.scrollIntoView({behavior:'smooth'}); };
 renderHome();
+})();
+</script>
+
+<div id="horsLigne" role="status" hidden style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#fff;color:#22332A;border:2px solid #CFE0C6;border-radius:999px;padding:6px 14px;font:600 14px Nunito,system-ui,sans-serif;box-shadow:0 4px 0 rgba(48,84,60,.13)"></div>
+<script>
+// ---------- Hors ligne : appli installable + histoires et voix gardées sur l'appareil ----------
+(function(){
+  if(!('serviceWorker' in navigator) || !window.caches || location.protocol==='file:') return;
+  const pill=document.getElementById('horsLigne');
+  const dire=(t,ms)=>{ pill.textContent=t; pill.hidden=!t; clearTimeout(dire.t); if(ms) dire.t=setTimeout(()=>{pill.hidden=true;},ms); };
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const packs=window.PACKS||{};
+  // Une empreinte par fichier de voix : s'il change (nouvelles histoires), on ne retélécharge que lui.
+  const sig={};
+  for(const v of Object.keys(packs)) for(const [k,e] of Object.entries(packs[v])){ const f='audio/'+v+'-'+e[0]+'.mp3'; (sig[f]=sig[f]||[]).push(k+':'+e[1]+':'+e[2]); }
+  const empreinte=a=>{ const t=a.sort().join('|'); let h=0; for(let i=0;i<t.length;i++){ h=(h*31+t.charCodeAt(i))|0; } return (h>>>0).toString(36); };
+  const fichiers=Object.keys(sig).map(f=>({u:new URL(f,location.href).href,e:empreinte(sig[f])}));
+  if(!fichiers.length) return;
+  const NOM='histoires-audio';
+  async function garder(){
+    await navigator.serviceWorker.ready;
+    const c=await caches.open(NOM);
+    const manque=[]; for(const f of fichiers){ const r=await c.match(f.u); if(!r || r.headers.get('X-Empreinte')!==f.e) manque.push(f); }
+    if(manque.length){
+      if(!navigator.onLine) return;
+      try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
+      let fait=0;
+      for(const f of manque){
+        const r=await fetch(f.u,{cache:'no-store'}); if(!r.ok) throw new Error(r.status);
+        const total=+r.headers.get('content-length')||0; const lecteur=r.body&&r.body.getReader(); const morceaux=[]; let lu=0;
+        if(lecteur){ for(;;){ const {done,value}=await lecteur.read(); if(done) break; morceaux.push(value); lu+=value.length;
+          const p=total?Math.floor(((fait+lu/total)/manque.length)*100):0; dire('⏳ Je prépare les histoires pour sans internet… '+p+' %'); } }
+        const blob=lecteur?new Blob(morceaux,{type:'audio/mpeg'}):await r.blob();
+        await c.put(f.u,new Response(blob,{headers:{'Content-Type':'audio/mpeg','Content-Length':String(blob.size),'X-Empreinte':f.e}}));
+        fait++;
+      }
+      dire('✅ Prêt : les histoires marchent sans internet',6000);
+    }
+    const garde=new Set(fichiers.map(f=>f.u));
+    for(const r of await c.keys()){ if(!garde.has(r.url)) await c.delete(r); }
+  }
+  addEventListener('load',()=>{ garder().catch(()=>dire('')); });
 })();
 </script>
 

@@ -13,6 +13,8 @@ site/
   index.html          la page (histoires, dessins, boutons)
   audio/claude-1.mp3  la voix (1re partie)
   audio/claude-2.mp3  la voix (2e partie)
+  manifest.webmanifest, sw.js, icone-*.png, apple-touch-icon.png
+                      pour installer le site comme une appli qui marche sans internet
 ```
 
 C'est tout : un simple site statique, sans serveur spécial ni base de données.
@@ -44,6 +46,14 @@ Crée une application depuis ce dépôt public, choisis le type **Static** et le
 ### 4. Sur n'importe quel hébergement web
 
 Copie le contenu du dossier `site` (la page + le dossier `audio`) sur ton hébergement.
+
+## Sur une tablette, sans internet
+
+Ouvre le site une fois avec internet et attends le message « Prêt : les histoires marchent sans internet ».
+- **Android (Chrome)** : menu ⋮, puis « Installer l'application » (ou « Ajouter à l'écran d'accueil »).
+- **iPad (Safari)** : bouton Partager, puis « Sur l'écran d'accueil ».
+
+Ensuite l'icône du Grand Arbre s'ouvre même sans internet. Quand la tablette retrouve internet, les nouvelles histoires et leurs voix arrivent toutes seules.
 
 ## Les thèmes
 
