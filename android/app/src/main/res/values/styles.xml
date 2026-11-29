@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="android:statusBarColor">@color/mousse</item>
+    </style>
+    <color name="fond">#EEF5E9</color>
+    <color name="mousse">#3D7A55</color>
+</resources>
