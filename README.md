@@ -55,6 +55,13 @@ Ouvre le site une fois avec internet et attends le message « Prêt : les histoi
 
 Ensuite l'icône du Grand Arbre s'ouvre même sans internet. Quand la tablette retrouve internet, les nouvelles histoires et leurs voix arrivent toutes seules.
 
+## L'appli Android
+
+Pour tablette ou téléphone Android, même sans Chrome (par exemple un appareil d'enfant géré par Family Link) :
+https://github.com/elproduktorone/app-histoires/releases/download/appli-android/histoires.apk
+
+Télécharge le fichier, autorise l'installation quand Android le demande, puis « Installer ». Ouvre l'appli une fois avec internet. Ensuite elle marche sans internet, et les nouvelles histoires arrivent toutes seules.
+
 ## Les thèmes
 
 La nuit et le noir, les cauchemars, la colère, la jalousie, partager et dire non, la patience, le droit de se tromper, la timidité, les moqueries, être exclu d'un jeu, la différence et le handicap, le premier jour d'école, aller chez le médecin, goûter de nouveaux aliments, les écrans, se perdre dans un lieu public, « mon corps m'appartient », un bébé qui arrive, un déménagement, la séparation des parents, quand quelqu'un meurt.
